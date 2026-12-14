@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Formula 1 | Fast Facts</title>
+
+    <style>
+        /* ===== COLORS (change the whole theme here) ===== */
+        :root {
+            --red: #e10600;
+            --dark-red: #a30400;
+            --tint: #fdeceb;
+            /* very light red */
+            --ink: #15151e;
+            /* text color */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        .big {
+            font-family: "Arial Black", Impact, sans-serif;
+            font-style: italic;
+            line-height: 1.1;
+            color: var(--red);
+        }
+
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0 10px;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 5vw, 2.6rem);
+        }
+
+        h2::after {
+            /* little red slanted underline */
+            content: "";
+            display: block;
+            width: 70px;
+            height: 6px;
+            margin: 10px 0 24px;
+            background: var(--red);
+            transform: skewX(-20deg);
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        /* Clear outline for keyboard users */
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--ink);
+            outline-offset: 3px;
+        }
+
+        /* "Skip to content" link: hidden until you tab to it */
+        .skip {
+            position: absolute;
+            left: 8px;
+            top: -60px;
+            z-index: 20;
+            padding: 10px 16px;
+            background: var(--ink);
+            color: white;
+            font-weight: bold;
+        }
+
+        .skip:focus {
+            top: 8px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+        }
+
+        .top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .logo {
+            height: 160px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        #menuBtn {
+            display: none;
+            /* only shown on phones */
+            background: var(--red);
+            color: white;
+            border: 0;
+            padding: 12px 18px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        /* Red bar with all 10 links */
+        nav {
+            background: var(--red);
+            border-bottom: 4px solid var(--dark-red);
+        }
+
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            /* links wrap to a 2nd row if the screen is narrow */
+            justify-content: center;
+            list-style: none;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 14px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: var(--dark-red);
+        }
+
+        nav a:focus-visible {
+            outline: 3px solid white;
+            outline-offset: -3px;
+        }
+
+        nav a[aria-current="page"] {
+            background: white;
+            color: var(--red);
+        }
+
+        /* page you are on */
+        nav a[aria-current="page"]:focus-visible {
+            outline-color: var(--ink);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 0;
+            border-bottom: 10px solid var(--red);
+        }
+
+        .hero.small {
+            padding: 50px 0;
+        }
+
+        .hero::before,
+        .hero::after {
+            /* red speed stripes */
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            background: var(--red);
+            transform: skewX(-20deg);
+        }
+
+        .hero::before {
+            right: 6%;
+            width: 90px;
+        }
+
+        .hero::after {
+            right: -2%;
+            width: 200px;
+        }
+
+        .hero .wrap {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 8vw, 5.5rem);
+            max-width: 700px;
+        }
+
+        .hero.small h1 {
+            font-size: clamp(2.2rem, 7vw, 4rem);
+        }
+
+        .hero p {
+            margin-top: 16px;
+            max-width: 500px;
+            font-size: 1.15rem;
+        }
+
+        #page-home .hero h1 {
+            -webkit-text-stroke: 2px var(--ink);
+            paint-order: stroke fill;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 26px;
+            padding: 14px 28px;
+            background: var(--red);
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            transform: skewX(-12deg);
+            /* slanted button */
+        }
+
+        .btn:hover {
+            background: var(--dark-red);
+        }
+
+        .checker {
+            /* red and white checkered strip */
+            height: 24px;
+            background: repeating-conic-gradient(var(--red) 0 25%, white 0 50%) 0 0 / 24px 24px;
+        }
+
+        /* ===== BOXES (stats, cards, tyres, page info all share this) ===== */
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .box {
+            background: var(--tint);
+            border-left: 8px solid var(--red);
+            padding: 20px;
+        }
+
+        .box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .stats {
+            margin-top: 40px;
+        }
+
+        .stats .box {
+            background: white;
+            border: 2px solid var(--red);
+            border-left-width: 8px;
+        }
+
+        .stats .big {
+            display: block;
+            font-size: 2.3rem;
+        }
+
+        /* ===== FILTER BUTTONS ===== */
+        button.pill {
+            background: white;
+            color: var(--red);
+            border: 2px solid var(--red);
+            padding: 10px 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button.pill:hover {
+            background: var(--tint);
+        }
+
+        button.pill.active {
+            background: var(--red);
+            color: white;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card.hide {
+            display: none;
+        }
+
+        .titles {
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        /* ===== TYRES ===== */
+        .tyre {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .ring {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 8px solid var(--ink);
+            background: var(--ink);
+            box-shadow: inset 0 0 0 4px var(--c);
+            /* colored stripe on the tyre */
+        }
+
+        .tyre p {
+            display: none;
+        }
+
+        .tyre.open p {
+            display: block;
+        }
+
+        /* ===== FLAGS ===== */
+        .flag {
+            display: flex;
+            gap: 14px;
+        }
+
+        .swatch {
+            flex: none;
+            width: 46px;
+            height: 32px;
+            border: 1px solid #ccc;
+        }
+
+        /* ===== HISTORY TIMELINE ===== */
+        .timeline {
+            border-left: 6px solid var(--red);
+            margin-left: 8px;
+        }
+
+        .event {
+            position: relative;
+            padding: 0 0 28px 28px;
+        }
+
+        .event::before {
+            /* red marker on the line */
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 8px;
+            width: 24px;
+            height: 14px;
+            background: var(--red);
+            transform: skewX(-20deg);
+        }
+
+        .event .big {
+            font-size: 1.8rem;
+        }
+
+        .event strong {
+            display: block;
+        }
+
+        /* ===== PAGE CONTENT ===== */
+        .search-ideas {
+            margin: 10px 0 0 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 70px;
+            padding: 28px 0;
+            background: var(--red);
+            color: white;
+            border-top: 10px solid var(--dark-red);
+            font-size: 0.9rem;
+        }
+
+        /* ===== PHONES ===== */
+        @media (max-width: 700px) {
+            header {
+                position: static;
+            }
+
+            #menuBtn {
+                display: block;
+            }
+
+            nav {
+                border-bottom: 0;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                flex-wrap: nowrap;
+                padding: 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav a {
+                padding: 16px 20px;
+                font-size: 1.05rem;
+                border-top: 1px solid var(--dark-red);
+            }
+        }
+
+        /* Calm things down for people who ask for less motion */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        main:focus {
+            outline: none;
+        }
+
+        /* main only gets focus from the skip link */
+
+        /* ===== ONE-FILE "PAGES" ===== */
+        .page[hidden] {
+            display: none;
+        }
+
+        .page h1:focus {
+            outline: none;
+        }
+
+        /* h1 gets focus when the page changes, for screen readers */
+
+        /* Header links styled as buttons */
+        nav ul {
+            gap: 8px;
+            padding: 10px;
+        }
+
+        nav a {
+            padding: 10px 14px;
+            border: 2px solid white;
+        }
+
+        nav a:hover {
+            background: var(--dark-red);
+        }
+
+        nav a[aria-current="page"] {
+            background: white;
+            color: var(--red);
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                padding: 10px 14px 14px;
+            }
+
+            nav a {
+                border: 2px solid white;
+                border-top-width: 2px;
+                padding: 14px 16px;
+            }
+        }
+
+        /* ===== CLEARER MENU ===== */
+        .nav-label {
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px 14px 0;
+        }
+
+        #menuBtn::after {
+            content: " \25BE";
+        }
+
+        /* little down arrow */
+        #menuBtn[aria-expanded="true"]::after {
+            content: " \25B4";
+        }
+
+        /* up arrow when open */
+
+        @media (max-width: 700px) {
+            .nav-label {
+                display: none;
+            }
+        }
+
+        /* ===== LOGO PLACEHOLDER ===== */
+        .logo-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 34px;
+            min-width: 110px;
+            padding: 0 14px;
+            border: 2px dashed var(--red);
+            color: var(--red);
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .lead {
+            max-width: 700px;
+            margin-bottom: 24px;
+        }
+
+        .event p {
+            margin-top: 6px;
+            max-width: 720px;
+        }
+
+        .event strong {
+            font-size: 1.15rem;
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ===== HEADER: logo top left, then the buttons that open each page ===== -->
+    <header>
+        <div class="wrap top">
+            <a href="#home" aria-label="Home">
+                <img class="logo"
+                    src="/Users/thug_buster/Programing/F1-Fast-Facts/Images/Custom-logo.png"
+                    alt="Formula 1 Fast Facts">
+            </a>
+            <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu: 9 pages</button>
+        </div>
+
+        <nav aria-label="Main">
+            <p class="nav-label">Pick a page to explore:</p>
+            <ul id="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#teams">Teams</a></li>
+                <li><a href="#circuits">Circuits</a></li>
+                <li><a href="#the-car">The Car</a></li>
+                <li><a href="#pit-stops">Pit Stops</a></li>
+                <li><a href="#points">Points</a></li>
+                <li><a href="#race-weekend">Race Weekend</a></li>
+                <li><a href="#records">Records</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#rules">Rules</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ===== PAGES: only one shows at a time ===== -->
+    <main id="main" tabindex="-1">
+        <!-- ===== HOME ===== -->
+        <div class="page" id="page-home" data-title="Formula 1 | Fast Facts">
+            <div class="hero">
+                <div class="wrap">
+                    <h1 tabindex="-1">Fastest sport on four wheels.</h1>
+                    <p>Open-wheel cars, split-second pit stops and speeds over 300 km/h. Here is a quick guide to how
+                        Formula 1 works.</p>
+                    <a class="btn" href="#history">Read the history</a>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <!-- ===== STATS (numbers count up) ===== -->
+            <div class="wrap grid stats">
+                <div class="box"><span class="big" data-count="1950">0</span>first world championship season</div>
+                <div class="box"><span class="big" data-count="22">0</span>cars on the grid</div>
+                <div class="box"><span class="big" data-count="300">0</span>km/h top speeds, and more</div>
+                <div class="box"><span class="big" data-count="2">0</span>seconds for a great pit stop</div>
+            </div>
+
+            <!-- ===== WHAT IS F1 ===== -->
+            <section>
+                <div class="wrap">
+                    <h2>What is Formula 1?</h2>
+                    <div class="grid">
+                        <div class="box">
+                            <h3>The sport</h3>
+                            <p>Formula 1 is the top level of single-seater racing. It is run by the FIA and visits about
+                                24 countries in a season that goes from March to December.</p>
+                        </div>
+                        <div class="box">
+                            <h3>Two championships</h3>
+                            <p>Drivers fight for the drivers' championship, and teams fight for the constructors'
+                                championship by adding their two drivers' points together.</p>
+                        </div>
+                        <div class="box">
+                            <h3>Why "Formula"?</h3>
+                            <p>The word means a set of rules. Every car has to follow the same rules about size, weight,
+                                safety and engines.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== LEGENDS ===== -->
+            <section id="legends">
+                <div class="wrap">
+                    <h2>Legends</h2>
+                    <div class="filters">
+                        <button class="pill filter active" data-era="all">All</button>
+                        <button class="pill filter" data-era="classic">Classic</button>
+                        <button class="pill filter" data-era="modern">Modern</button>
+                    </div>
+
+                    <div class="grid">
+                        <div class="box card" data-era="classic">
+                            <h3>Juan Manuel Fangio</h3>
+                            <div class="titles">5 world titles</div>Dominated the 1950s and won with four different
+                            teams.
+                        </div>
+                        <div class="box card" data-era="classic">
+                            <h3>Alain Prost</h3>
+                            <div class="titles">4 world titles</div>Known as "The Professor" for his smooth driving.
+                        </div>
+                        <div class="box card" data-era="classic">
+                            <h3>Ayrton Senna</h3>
+                            <div class="titles">3 world titles</div>A wet-weather master and qualifying specialist.
+                        </div>
+                        <div class="box card" data-era="classic">
+                            <h3>Jim Clark</h3>
+                            <div class="titles">2 world titles</div>A smooth Scottish driver who dominated the 1960s
+                            with Lotus.
+                        </div>
+                        <div class="box card" data-era="classic">
+                            <h3>Jackie Stewart</h3>
+                            <div class="titles">3 world titles</div>Won his titles in 1969, 1971 and 1973, and
+                            campaigned hard for driver safety.
+                        </div>
+                        <div class="box card" data-era="classic">
+                            <h3>Niki Lauda</h3>
+                            <div class="titles">3 world titles</div>Came back to racing weeks after a terrible crash in
+                            1976, and won two more titles.
+                        </div>
+                        <div class="box card" data-era="modern">
+                            <h3>Max Verstappen</h3>
+                            <div class="titles">4 world titles</div>Won four championships in a row from 2021 to 2024,
+                            and is the youngest ever race winner.
+                        </div>
+                        <div class="box card" data-era="modern">
+                            <h3>Michael Schumacher</h3>
+                            <div class="titles">7 world titles</div>Won five titles in a row with Ferrari, 2000 to 2004.
+                        </div>
+                        <div class="box card" data-era="modern">
+                            <h3>Lewis Hamilton</h3>
+                            <div class="titles">7 world titles</div>Holds many all-time records, including most race
+                            wins.
+                        </div>
+                        <div class="box card" data-era="modern">
+                            <h3>Kimi Antonelli</h3>
+                            <div class="titles">1 world title</div>Italian Mercedes driver who won the 2026 championship
+                            in only his second season.
+                        </div>
+                        <div class="box card" data-era="modern">
+                            <h3>Sebastian Vettel</h3>
+                            <div class="titles">4 world titles</div>Won four championships in a row, 2010 to 2013.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TYRES (click to open) ===== -->
+            <section id="tyres">
+                <div class="wrap">
+                    <h2>Tyres</h2>
+                    <div class="box tyre">
+                        <div class="ring" style="--c:#e10600"></div>
+                        <div><strong>Soft (red)</strong>
+                            <p>Most grip and fastest laps, but wears out quickly.</p>
+                        </div>
+                    </div>
+                    <div class="box tyre">
+                        <div class="ring" style="--c:#ffd800"></div>
+                        <div><strong>Medium (yellow)</strong>
+                            <p>A balance of speed and lifespan.</p>
+                        </div>
+                    </div>
+                    <div class="box tyre">
+                        <div class="ring" style="--c:#ffffff"></div>
+                        <div><strong>Hard (white)</strong>
+                            <p>Slowest per lap, but lasts the longest.</p>
+                        </div>
+                    </div>
+                    <div class="box tyre">
+                        <div class="ring" style="--c:#2e9b3d"></div>
+                        <div><strong>Intermediate (green)</strong>
+                            <p>For damp tracks. It has grooves to push water away.</p>
+                        </div>
+                    </div>
+                    <div class="box tyre">
+                        <div class="ring" style="--c:#1e6fe0"></div>
+                        <div><strong>Full wet (blue)</strong>
+                            <p>For heavy rain. It can clear a huge amount of water every second.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FLAGS ===== -->
+            <section id="flags">
+                <div class="wrap">
+                    <h2>Flags</h2>
+                    <div class="grid">
+                        <div class="flag">
+                            <div class="swatch" style="background:#2e9b3d"></div>
+                            <div><strong>Green</strong><br>Track is clear.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch" style="background:#ffd800"></div>
+                            <div><strong>Yellow</strong><br>Danger. Slow down.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch" style="background:#e10600"></div>
+                            <div><strong>Red</strong><br>Session stopped.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch"
+                                style="background:repeating-conic-gradient(#15151e 0 25%, #fff 0 50%) 0 0 / 16px 16px">
+                            </div>
+                            <div><strong>Chequered</strong><br>Race is over.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch" style="background:#1e6fe0"></div>
+                            <div><strong>Blue</strong><br>Let the faster car pass.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch" style="background:#ffffff"></div>
+                            <div><strong>White</strong><br>Slow car on the track.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch" style="background:#15151e"></div>
+                            <div><strong>Black</strong><br>Driver disqualified.</div>
+                        </div>
+                        <div class="flag">
+                            <div class="swatch"
+                                style="background:repeating-linear-gradient(90deg,#ffd800 0 6px,#e10600 0 12px)"></div>
+                            <div><strong>Yellow and red stripes</strong><br>Slippery track ahead.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <!-- ===== HISTORY ===== -->
+        <div class="page" id="page-history" data-title="History | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">History</h1>
+                    <p>The moments that shaped Formula 1, from 1950 to today.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>Timeline</h2>
+                    <p class="lead">Formula 1 has changed a lot since 1950, in speed, in safety and in who wins. These
+                        are the moments that mattered.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">1950</span><strong>The first world championship</strong>
+                            <p>The Formula 1 World Championship began on 13 May 1950 at Silverstone in Britain, in front
+                                of a crowd that included the British royal family. Seven races counted towards the title
+                                that year, and Giuseppe Farina became the first world champion in an Alfa Romeo. The
+                                cars were front-engined machines with thin tyres, and drivers sat upright in open
+                                cockpits with almost no protection.</p>
+                        </div>
+                        <div class="event"><span class="big">1950s</span><strong>The Fangio years</strong>
+                            <p>Juan Manuel Fangio of Argentina was the dominant figure of the decade. He won five world
+                                titles, in 1951 and from 1954 to 1957, driving for four different teams: Alfa Romeo,
+                                Mercedes, Ferrari and Maserati. His win at the Nürburgring in 1957, after a late pit
+                                stop, is still remembered as one of the greatest drives in the sport's history.</p>
+                        </div>
+                        <div class="event"><span class="big">1958</span><strong>The constructors' championship</strong>
+                            <p>In 1958 the sport introduced a championship for teams as well as drivers, and Vanwall
+                                became the first constructor to win it. The same year, Mike Hawthorn became the first
+                                British driver to win the drivers' title. From then on, a team's success was measured by
+                                the combined points of its cars, which is still how the constructors' championship
+                                works.</p>
+                        </div>
+                        <div class="event"><span class="big">1960</span><strong>Engines move to the back</strong>
+                            <p>Cooper showed that placing the engine behind the driver made a car lighter and better
+                                balanced. Jack Brabham used the idea to win the championship in 1959 and 1960, and the
+                                rest of the grid followed within a few years. The rear-engined layout is still used by
+                                every Formula 1 car today.</p>
+                        </div>
+                        <div class="event"><span class="big">1963</span><strong>Jim Clark takes his first title</strong>
+                            <p>The Scottish driver Jim Clark won seven of the ten races in 1963, driving for Lotus, and
+                                took the first of his two world championships. His smooth, precise style made him one of
+                                the most admired drivers of his era, and Lotus under Colin Chapman became known for its
+                                light, innovative cars.</p>
+                        </div>
+                        <div class="event"><span class="big">1968</span><strong>Wings arrive</strong>
+                            <p>Teams began fitting wings to their cars in 1968. A wing works like an upside-down
+                                aeroplane wing: instead of lifting the car, it pushes it onto the track. The extra grip
+                                allowed much higher speeds through corners, and aerodynamics has been central to car
+                                design ever since.</p>
+                        </div>
+                        <div class="event"><span class="big">1970</span><strong>A posthumous champion</strong>
+                            <p>Jochen Rindt was killed in a crash during practice for the Italian Grand Prix at Monza,
+                                but had collected enough points that no rival could catch him. He remains the only
+                                driver to be crowned world champion after his death. The year was one of the deadliest
+                                in the sport and added weight to the campaign for better safety.</p>
+                        </div>
+                        <div class="event"><span class="big">1976</span><strong>Hunt versus Lauda</strong>
+                            <p>The 1976 season produced one of the greatest rivalries in sport. Niki Lauda was leading
+                                the championship when he crashed at the Nürburgring in August and was badly burned. He
+                                returned to racing just six weeks later. James Hunt, driving for McLaren, closed the gap
+                                and won the title by a single point after Lauda withdrew from the final race in heavy
+                                rain.</p>
+                        </div>
+                        <div class="event"><span class="big">1978</span><strong>Ground effect</strong>
+                            <p>Lotus designed the 79 so that the shaped underside of the car sucked it towards the road.
+                                This effect, known as ground effect, produced huge amounts of grip without needing large
+                                wings. Mario Andretti won the 1978 drivers' title in the car, and the idea changed car
+                                design for years afterwards.</p>
+                        </div>
+                        <div class="event"><span class="big">1980s</span><strong>The turbo era</strong>
+                            <p>Turbocharged engines became the standard in the early 1980s after Renault introduced one
+                                in 1977. In qualifying the most powerful of these engines produced well over 1,000
+                                horsepower, and the cars were extremely fast and difficult to drive. Turbos were banned
+                                after 1988, and the sport moved back to naturally aspirated engines.</p>
+                        </div>
+                        <div class="event"><span class="big">1988</span><strong>McLaren's dominant season</strong>
+                            <p>McLaren, with Honda engines, won 15 of the 16 races in 1988. Ayrton Senna won the title
+                                ahead of his team-mate Alain Prost, in the first season of a fierce rivalry between the
+                                two drivers that shaped the next few years of the sport.</p>
+                        </div>
+                        <div class="event"><span class="big">1994</span><strong>A turning point for safety</strong>
+                            <p>The San Marino Grand Prix at Imola in 1994 was a tragic weekend. Roland Ratzenberger died
+                                in qualifying and Ayrton Senna died in the race the next day. It was the first time a
+                                driver had died in a race weekend for twelve years, and it led to major changes:
+                                stronger cars, higher cockpit sides, safer circuits and a far greater focus on driver
+                                protection that continues today.</p>
+                        </div>
+                        <div class="event"><span class="big">2000s</span><strong>Schumacher and Ferrari</strong>
+                            <p>Michael Schumacher won five consecutive drivers' titles with Ferrari between 2000 and
+                                2004, ending a 21-year wait for a Ferrari world champion. Backed by a strong team that
+                                included Jean Todt, Ross Brawn and Rory Byrne, the German driver set records for wins
+                                and titles that stood for many years.</p>
+                        </div>
+                        <div class="event"><span class="big">2008</span><strong>Hamilton's first championship</strong>
+                            <p>Lewis Hamilton won his first world title in 2008, by a single point, in one of the most
+                                dramatic finishes ever seen. In the last race in Brazil he passed Timo Glock on the
+                                final lap to finish fifth, which was just enough to beat Felipe Massa. At 23 he was the
+                                youngest champion in the sport's history at the time.</p>
+                        </div>
+                        <div class="event"><span class="big">2010</span><strong>Vettel and Red Bull</strong>
+                            <p>Sebastian Vettel took his first title at the 2010 season finale in Abu Dhabi, aged 23, to
+                                become the youngest champion at that point. He went on to win four titles in a row with
+                                Red Bull, from 2010 to 2013, as the team also won four constructors' championships.</p>
+                        </div>
+                        <div class="event"><span class="big">2014</span><strong>The hybrid era</strong>
+                            <p>In 2014 Formula 1 switched to 1.6 litre turbocharged V6 hybrid power units, which recover
+                                energy under braking and from exhaust heat. Mercedes mastered the new rules better than
+                                anyone, and won the constructors' title every year from 2014 to 2021.</p>
+                        </div>
+                        <div class="event"><span class="big">2018</span><strong>The halo</strong>
+                            <p>A titanium structure called the halo became compulsory in 2018 to protect drivers' heads.
+                                Some fans disliked its look at first, but it proved its value in 2020 when Romain
+                                Grosjean survived a heavy crash and fire in Bahrain.</p>
+                        </div>
+                        <div class="event"><span class="big">2021</span><strong>A last-lap decider</strong>
+                            <p>Max Verstappen and Lewis Hamilton arrived at the final race in Abu Dhabi level on points.
+                                A late safety car allowed Verstappen to pass Hamilton on the last lap, giving the Dutch
+                                driver his first championship in one of the most debated finishes in F1 history.</p>
+                        </div>
+                        <div class="event"><span class="big">2022</span><strong>Ground effect returns</strong>
+                            <p>New regulations in 2022 brought back ground-effect aerodynamics, along with larger
+                                18-inch wheels. The aim was to make it easier for cars to follow each other closely and
+                                produce more overtaking.</p>
+                        </div>
+                        <div class="event"><span class="big">2026</span><strong>A new era</strong>
+                            <p>A major rule change in 2026 brought smaller cars, movable wings and power units with a
+                                much larger share of electric power. Audi joined the grid and Cadillac became the 11th
+                                team. Kimi Antonelli won the drivers' championship aged 20, and Mercedes won the
+                                constructors' title.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== TEAMS ===== -->
+        <div class="page" id="page-teams" data-title="Teams | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Teams</h1>
+                    <p>The teams that build and race the cars.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>The teams</h2>
+                    <p class="lead">Every season, 10 or 11 teams build and race two cars each. They design the car, hire
+                        the drivers and fight for the constructors' championship.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Ferrari</span><strong>The only team in every
+                                season</strong>Ferrari has raced in every world championship since 1950 and has won more
+                            constructors' titles than anyone, with 16.</div>
+                        <div class="event"><span class="big">McLaren</span><strong>Founded by a driver</strong>Bruce
+                            McLaren started the team in 1963. It is one of the oldest names still racing.</div>
+                        <div class="event"><span class="big">Williams</span><strong>A garage team that won
+                                big</strong>Frank Williams built the team up from small beginnings, and it went on to
+                            win nine constructors' titles.</div>
+                        <div class="event"><span class="big">Mercedes</span><strong>Eight in a row</strong>Mercedes won
+                            the constructors' title every year from 2014 to 2021, and won it again in 2026.</div>
+                        <div class="event"><span class="big">Red Bull</span><strong>From drinks brand to
+                                champions</strong>Red Bull bought the Jaguar team in 2004 and raced under its own name
+                            from 2005. It won four constructors' titles in a row from 2010 to 2013.</div>
+                        <div class="event"><span class="big">Haas</span><strong>An American team</strong>Haas joined the
+                            grid in 2016 as the first new American team in decades.</div>
+                        <div class="event"><span class="big">Audi</span><strong>A car maker joins in</strong>Audi
+                            arrived in 2026 by taking over the Sauber team.</div>
+                        <div class="event"><span class="big">Cadillac</span><strong>The newest team</strong>Cadillac
+                            joined in 2026 as the 11th team, which put 22 cars on the grid.</div>
+                        <div class="event"><span class="big">Alpine</span><strong>From Renault</strong>The team grew out
+                            of Renault's works team, which won both championships with Fernando Alonso in 2005 and 2006.
+                        </div>
+                        <div class="event"><span class="big">Aston Martin</span><strong>A British name
+                                returns</strong>The famous brand came back to F1 in 2021 under its own name.</div>
+                        <div class="event"><span class="big">Racing Bulls</span><strong>Red Bull's second
+                                team</strong>It is owned by Red Bull and helps young drivers get their first chance in
+                            F1.</div>
+                        <div class="event"><span class="big">Two cars</span><strong>Big teams, small grid</strong>Each
+                            team runs two cars, but hundreds of engineers, designers and mechanics work behind them at
+                            the factory.</div>
+                        <div class="event"><span class="big">Engines</span><strong>Who builds them</strong>Some teams
+                            build their own engines and others buy them. In 2026 the engine makers are Mercedes,
+                            Ferrari, Honda, Audi and Red Bull with Ford.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== CIRCUITS ===== -->
+        <div class="page" id="page-circuits" data-title="Circuits | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Circuits</h1>
+                    <p>The tracks that make up the calendar.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>The tracks</h2>
+                    <p class="lead">A season visits tracks all over the world, from city streets to purpose-built
+                        circuits. Each one has its own character, and a lap can be from about 3.3 km up to about 7 km.
+                    </p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Two kinds</span><strong>Permanent and street</strong>
+                            <p>Permanent circuits are built just for racing and have lots of run-off space and good
+                                safety barriers. Street circuits, like Monaco, Singapore, Baku and Las Vegas, use
+                                ordinary roads that are closed for the weekend. The walls are closer, the margin for
+                                error is smaller and the tracks are often bumpy.</p>
+                        </div>
+                        <div class="event"><span class="big">Silverstone</span><strong>Where it all started</strong>
+                            <p>Silverstone in England is built on a former Royal Air Force airfield. It hosted the first
+                                ever world championship race in 1950. Today it is known for its fast, sweeping corners
+                                such as Maggotts and Becketts, and it is one of the most popular races on the calendar.
+                            </p>
+                        </div>
+                        <div class="event"><span class="big">Monza</span><strong>The Temple of Speed</strong>
+                            <p>Monza, near Milan in Italy, opened in 1922 and is one of the oldest circuits still used.
+                                Its long straights and few corners make it the fastest track of the year. It is also
+                                Ferrari's home race, and the Italian fans, known as the tifosi, fill the track with red.
+                            </p>
+                        </div>
+                        <div class="event"><span class="big">Monaco</span><strong>The jewel of the calendar</strong>
+                            <p>Racing has taken place on the streets of Monte Carlo since 1929. The track is narrow and
+                                twisty, passing the Casino, a tunnel and the harbour, and has the shortest lap of the
+                                season at about 3.3 km. It is the hardest track to overtake on, so qualifying is
+                                extremely important.</p>
+                        </div>
+                        <div class="event"><span class="big">Spa</span><strong>Fast, long and unpredictable</strong>
+                            <p>Spa-Francorchamps in Belgium is cut through the Ardennes forest and is about 7 km long,
+                                the longest on the calendar. It features the famous uphill sweep of Eau Rouge and
+                                Raidillon. The weather can be dry on one side of the track and pouring with rain on the
+                                other.</p>
+                        </div>
+                        <div class="event"><span class="big">Suzuka</span><strong>The figure of eight</strong>
+                            <p>The Japanese circuit at Suzuka is one of only a few that cross over themselves, making a
+                                figure-of-eight shape. It is loved by drivers for its fast corners, such as the Esses
+                                and 130R, and it has decided many championships.</p>
+                        </div>
+                        <div class="event"><span class="big">Interlagos</span><strong>São Paulo's rollercoaster</strong>
+                            <p>Interlagos in Brazil runs anticlockwise and rises and falls with the hills of São Paulo.
+                                The passionate crowd and changeable weather often lead to dramatic races, and several
+                                world championships have been decided here.</p>
+                        </div>
+                        <div class="event"><span class="big">Melbourne</span><strong>Around the lake</strong>
+                            <p>Albert Park in Australia is a street-style circuit around a lake in a city park, and the
+                                roads are normal for the rest of the year. It has often opened the F1 season, which
+                                makes it a first chance for fans to see the new cars.</p>
+                        </div>
+                        <div class="event"><span class="big">Montreal</span><strong>Island racing</strong>
+                            <p>The Circuit Gilles Villeneuve in Canada is on an island in the St Lawrence river. It is
+                                known for heavy braking zones and for the Wall of Champions at the last chicane, where
+                                several world champions have crashed.</p>
+                        </div>
+                        <div class="event"><span class="big">Baku</span><strong>Castle and a huge straight</strong>
+                            <p>The street circuit in Azerbaijan has a flat-out straight of more than 2 km, followed by a
+                                very tight and narrow section through the old walled city. Big speed differences mean
+                                that overtaking and unexpected results are common.</p>
+                        </div>
+                        <div class="event"><span class="big">Singapore</span><strong>Racing under floodlights</strong>
+                            <p>The Marina Bay Street Circuit hosted F1's first night race in 2008. It is hot, humid and
+                                bumpy, and with so many corners and little rest it is one of the most physically
+                                demanding races for the drivers.</p>
+                        </div>
+                        <div class="event"><span class="big">Austin</span><strong>America's Grand Prix</strong>
+                            <p>The Circuit of the Americas in Texas opened in 2012 and was the first purpose-built F1
+                                circuit in the United States. It starts with a steep climb to a wide first corner, and
+                                includes sections inspired by famous corners from other tracks.</p>
+                        </div>
+                        <div class="event"><span class="big">Las Vegas</span><strong>The Strip at night</strong>
+                            <p>In 2023 F1 returned to Las Vegas with a night race on streets including the famous Strip.
+                                The track has very long straights and the night air is cold, which makes it hard for
+                                drivers to keep their tyres warm.</p>
+                        </div>
+                        <div class="event"><span class="big">Abu Dhabi</span><strong>The season finale</strong>
+                            <p>Yas Marina opened in 2009 and has a hotel built over the track. The race starts in the
+                                late afternoon and finishes after dark, and it has often been the last race of the
+                                season, with championships decided here.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== THE CAR ===== -->
+        <div class="page" id="page-the-car" data-title="The Car | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">The Car</h1>
+                    <p>What makes an F1 car so fast.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>The parts</h2>
+                    <p class="lead">An F1 car is built from thousands of parts, and almost all of them are made for one
+                        job: going faster while keeping the driver safe.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Speed</span><strong>Built to be fast</strong>
+                            <p>On the quickest circuits an F1 car passes 340 km/h, and it can go from 0 to 100 km/h in
+                                about 2.5 seconds. Just as impressive is what it can do in corners and under braking,
+                                where the grip and the brakes let it change speed far faster than any road car.</p>
+                        </div>
+                        <div class="event"><span class="big">Chassis</span><strong>The carbon fibre survival
+                                cell</strong>
+                            <p>The central body of the car, called the monocoque, is made of carbon fibre. It is
+                                extremely light but also very strong, and it forms a protective cell around the driver.
+                                Every chassis must pass strict crash tests set by the FIA before it is allowed to race.
+                            </p>
+                        </div>
+                        <div class="event"><span class="big">Power unit</span><strong>Engine plus electric</strong>
+                            <p>From 2014 to 2025 the cars used a 1.6 litre V6 turbocharged hybrid power unit. It
+                                recovered energy from braking and from exhaust heat, stored it in a battery, and then
+                                used it to add extra power. Together the engine and electric parts produced around 1,000
+                                horsepower.</p>
+                        </div>
+                        <div class="event"><span class="big">2026 engines</span><strong>More electric power</strong>
+                            <p>The power units changed in 2026. The part that recovered heat from the exhaust was
+                                removed, and the electric motor became much more powerful, so around half of the power
+                                now comes from electricity. The cars also run on fully sustainable fuel.</p>
+                        </div>
+                        <div class="event"><span class="big">Aerodynamics</span><strong>Pushing the car down</strong>
+                            <p>The front wing, rear wing, floor and body shapes all work together to push the car onto
+                                the track. This push is called downforce, and at high speed it can be greater than the
+                                weight of the car itself. More downforce means more grip, but it also adds drag, which
+                                slows the car on straights.</p>
+                        </div>
+                        <div class="event"><span class="big">Floor</span><strong>The tunnels underneath</strong>
+                            <p>Since 2022 the cars have used shaped tunnels in the floor that pull the car towards the
+                                ground. Most of the downforce now comes from the floor rather than the wings. The change
+                                was made so cars can follow each other closely without losing as much grip.</p>
+                        </div>
+                        <div class="event"><span class="big">Movable wings</span><strong>Replacing DRS</strong>
+                            <p>For many years drivers could open a flap in the rear wing to reduce drag and help them
+                                overtake. This system, DRS, was replaced in 2026 by wings that move on their own, with a
+                                mode for straights and a mode for corners, to help racing and save energy.</p>
+                        </div>
+                        <div class="event"><span class="big">Tyres</span><strong>Where it all meets the road</strong>
+                            <p>Pirelli supplies the tyres for every team and has done since 2011. The cars use 18-inch
+                                wheels, and the tyres come in different compounds from soft to hard, with intermediate
+                                and full wet tyres for rain. Tyres work best in a narrow temperature range, so keeping
+                                them warm and not overheating them is a big part of a driver's job.</p>
+                        </div>
+                        <div class="event"><span class="big">Brakes</span><strong>Stopping fast and hot</strong>
+                            <p>F1 cars use carbon brake discs and pads that can get hotter than 1,000 degrees Celsius.
+                                They are built to cope with this heat and to slow the car from very high speed again and
+                                again through a race. The drivers also use the electric motor to help slow the car and
+                                recharge the battery.</p>
+                        </div>
+                        <div class="event"><span class="big">Safety</span><strong>Protecting the driver</strong>
+                            <p>The cockpit is surrounded by safety features. The halo protects the head, the survival
+                                cell protects the body, and the front and rear crash structures absorb impact. The
+                                driver wears a six-point harness and a head and neck device called the HANS, which has
+                                been compulsory since 2003.</p>
+                        </div>
+                        <div class="event"><span class="big">Steering wheel</span><strong>A computer in the driver's
+                                hands</strong>
+                            <p>The steering wheel is covered in buttons, dials and paddles. Drivers use it to change
+                                gears, adjust how the brakes work, change engine settings, talk on the radio and control
+                                the energy from the battery, often while cornering at high speed.</p>
+                        </div>
+                        <div class="event"><span class="big">Data</span><strong>Information from every part</strong>
+                            <p>Hundreds of sensors measure things like tyre temperature, engine data and how the car is
+                                moving. The information is sent to engineers in the garage and at the factory, who use
+                                it to help decide strategy, and who talk to the driver over the radio during the race.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== PIT STOPS ===== -->
+        <div class="page" id="page-pit-stops" data-title="Pit Stops | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Pit Stops</h1>
+                    <p>Changing four tyres in about two seconds.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>Step by step</h2>
+                    <p class="lead">A pit stop is a team sport. About 20 people work together, and every second counts
+                        because the driver loses time in the pit lane.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Step 1</span><strong>Enter the pit lane</strong>The driver
+                            slows to the pit lane speed limit and stops on a marked spot in front of the team.</div>
+                        <div class="event"><span class="big">Step 2</span><strong>Lift the car</strong>Mechanics at the
+                            front and rear use jacks to lift the car off the ground.</div>
+                        <div class="event"><span class="big">Step 3</span><strong>Take the wheels off</strong>Each wheel
+                            has its own mechanic with a wheel gun that removes the nut in a flash.</div>
+                        <div class="event"><span class="big">Step 4</span><strong>Fit new tyres</strong>The fresh wheels
+                            go on and the nuts are tightened, all at once.</div>
+                        <div class="event"><span class="big">Step 5</span><strong>Go</strong>When the car is safe to
+                            leave, the driver gets the signal and goes back to the race.</div>
+                        <div class="event"><span class="big">Fast fact</span><strong>Under two seconds</strong>A top
+                            team's stop takes around two seconds. Refuelling has been banned since 2010, which is why it
+                            is so quick.</div>
+                        <div class="event"><span class="big">Crew</span><strong>About 20 people</strong>Mechanics have
+                            set jobs: jack, wheel guns, new wheels, and a person who watches for the all clear.</div>
+                        <div class="event"><span class="big">Strategy</span><strong>When to stop</strong>Teams plan
+                            stops around tyre wear, weather and traffic. Stopping earlier than a rival to get ahead is
+                            called the undercut.</div>
+                        <div class="event"><span class="big">Speed limit</span><strong>Slow in the pit lane</strong>Cars
+                            must stay under a speed limit in the pit lane, usually 80 km/h, and lower at some tracks.
+                            Speeding brings a penalty.</div>
+                        <div class="event"><span class="big">Safety car</span><strong>Lucky timing</strong>Teams often
+                            pit when the safety car is out, because everyone is slow and the stop costs less time.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== POINTS ===== -->
+        <div class="page" id="page-points" data-title="Points | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Points</h1>
+                    <p>How drivers and teams score.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>Who scores what</h2>
+                    <p class="lead">Points are given for the top ten finishers in every race. Add them up over the
+                        season and the biggest total wins the championship.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">1st</span><strong>25 points</strong>The winner gets the
+                            biggest reward.</div>
+                        <div class="event"><span class="big">2nd</span><strong>18 points</strong>Second place is a big
+                            step down.</div>
+                        <div class="event"><span class="big">3rd</span><strong>15 points</strong>Third completes the
+                            podium.</div>
+                        <div class="event"><span class="big">4th to 10th</span><strong>12, 10, 8, 6, 4, 2,
+                                1</strong>Points go down to tenth place. After that, nothing.</div>
+                        <div class="event"><span class="big">Sprints</span><strong>Points for the top 8</strong>Sprint
+                            races give 8, 7, 6, 5, 4, 3, 2 and 1 points to the first eight.</div>
+                        <div class="event"><span class="big">Fastest lap</span><strong>No bonus point now</strong>The
+                            extra point for the fastest lap was dropped from 2025.</div>
+                        <div class="event"><span class="big">Constructors</span><strong>Two drivers, one total</strong>A
+                            team's points are both drivers' points added together.</div>
+                        <div class="event"><span class="big">Why points</span><strong>A season-long fight</strong>Points
+                            from every race add up. The driver with the most at the end of the season is champion.</div>
+                        <div class="event"><span class="big">Example</span><strong>Consistency pays</strong>Two second
+                            places give 36 points, which is more than one win (25 points) and a retirement.</div>
+                        <div class="event"><span class="big">Ties</span><strong>Count the wins</strong>If two drivers
+                            have the same points, the one with more wins is ahead.</div>
+                        <div class="event"><span class="big">Short races</span><strong>Fewer points</strong>If a race is
+                            stopped early and not enough laps are done, fewer points are handed out.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== RACE WEEKEND ===== -->
+        <div class="page" id="page-race-weekend" data-title="Race Weekend | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Race Weekend</h1>
+                    <p>From Friday practice to the Sunday podium.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>Friday to Sunday</h2>
+                    <p class="lead">A normal Grand Prix takes three days. Friday and Saturday are for practice and
+                        qualifying, and Sunday is race day.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Friday</span><strong>Practice</strong>Teams test the car
+                            and tyres, and drivers learn the track.</div>
+                        <div class="event"><span class="big">Saturday</span><strong>Qualifying</strong>Qualifying has
+                            three rounds. The slowest drivers are knocked out after each one, and the fastest in the
+                            last round starts on pole.</div>
+                        <div class="event"><span class="big">Parc ferme</span><strong>Hands off</strong>After
+                            qualifying, teams can only make small changes to the cars.</div>
+                        <div class="event"><span class="big">Sunday</span><strong>The race</strong>Five red lights go
+                            out and the race starts. A race is about 305 km long and lasts two hours at most.</div>
+                        <div class="event"><span class="big">Sprint</span><strong>A short race on Saturday</strong>On
+                            sprint weekends there is an extra short race, about 100 km, with points for the top eight.
+                        </div>
+                        <div class="event"><span class="big">Podium</span><strong>Top three celebrate</strong>The first
+                            three drivers get trophies and spray champagne.</div>
+                        <div class="event"><span class="big">Practice 2</span><strong>Long runs</strong>Teams test how
+                            the tyres last over many laps, which shows how fast they could be on Sunday.</div>
+                        <div class="event"><span class="big">Grid</span><strong>Starting order</strong>Drivers line up
+                            in pairs in qualifying order, with pole position at the front.</div>
+                        <div class="event"><span class="big">Formation lap</span><strong>Warm up</strong>Before the
+                            start, drivers do a slow lap to warm up the tyres and brakes.</div>
+                        <div class="event"><span class="big">Distance</span><strong>Laps add up</strong>Each race has a
+                            set number of laps that add up to just over 305 km. Monaco is shorter, at about 260 km.
+                        </div>
+                        <div class="event"><span class="big">Chequered flag</span><strong>The end</strong>The first
+                            driver over the line wins, and everyone else finishes their lap.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== RECORDS ===== -->
+        <div class="page" id="page-records" data-title="Records | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Records</h1>
+                    <p>The numbers that are hard to beat.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>Record holders</h2>
+                    <p class="lead">Some numbers in F1 are so big that they may never be beaten. Here are the ones fans
+                        talk about most.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Most titles</span><strong>7</strong>Michael Schumacher and
+                            Lewis Hamilton share the record for world championships.</div>
+                        <div class="event"><span class="big">Most wins</span><strong>Lewis Hamilton</strong>Hamilton has
+                            won more than 100 Grands Prix, more than anyone.</div>
+                        <div class="event"><span class="big">Most poles</span><strong>Lewis Hamilton</strong>He also
+                            holds the record for most pole positions.</div>
+                        <div class="event"><span class="big">Win streak</span><strong>10 in a row</strong>Max Verstappen
+                            won ten races in a row in 2023.</div>
+                        <div class="event"><span class="big">Youngest winner</span><strong>Max Verstappen</strong>He won
+                            the 2016 Spanish Grand Prix when he was 18.</div>
+                        <div class="event"><span class="big">Youngest pole</span><strong>Kimi Antonelli</strong>He
+                            became the youngest driver to take pole in China in 2026.</div>
+                        <div class="event"><span class="big">Youngest champion</span><strong>Kimi Antonelli</strong>He
+                            won the 2026 title aged 20, younger than any champion before him.</div>
+                        <div class="event"><span class="big">Most starts</span><strong>Fernando Alonso</strong>Alonso
+                            has started more than 400 Grands Prix.</div>
+                        <div class="event"><span class="big">Team titles</span><strong>Ferrari</strong>Ferrari holds the
+                            record with 16 constructors' championships.</div>
+                        <div class="event"><span class="big">Most podiums</span><strong>Lewis Hamilton</strong>He has
+                            stood on the podium more times than any other driver.</div>
+                        <div class="event"><span class="big">Season wins</span><strong>19 in one year</strong>Max
+                            Verstappen won 19 races in the 2023 season.</div>
+                        <div class="event"><span class="big">Team wins</span><strong>Ferrari</strong>Ferrari has won
+                            more Grands Prix than any other team.</div>
+                        <div class="event"><span class="big">Long career</span><strong>Fernando Alonso</strong>He made
+                            his F1 debut in 2001 and was still racing more than 20 years later.</div>
+                        <div class="event"><span class="big">Titles in a row</span><strong>Five</strong>Michael
+                            Schumacher won five championships in a row, from 2000 to 2004.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== RULES ===== -->
+        <div class="page" id="page-rules" data-title="Rules | Formula 1" hidden>
+            <div class="hero small">
+                <div class="wrap">
+                    <h1 tabindex="-1">Rules</h1>
+                    <p>What drivers can and cannot do.</p>
+                </div>
+            </div>
+            <div class="checker" aria-hidden="true"></div>
+            <section>
+                <div class="wrap">
+                    <h2>The rulebook</h2>
+                    <p class="lead">Formula 1 has a long rulebook, written by the FIA, to keep racing fair and safe. A
+                        panel of stewards watches every session and hands out penalties.</p>
+                    <!-- Add your own: copy one <div class="event"> block and change it -->
+                    <div class="timeline">
+                        <div class="event"><span class="big">Who decides</span><strong>The FIA</strong>
+                            <p>The rules of Formula 1 are written by the FIA, the sport's governing body. There are
+                                separate sets of rules: sporting regulations for how races are run, technical
+                                regulations for how the cars are built, and financial regulations for how much teams can
+                                spend.</p>
+                        </div>
+                        <div class="event"><span class="big">Super licence</span><strong>Who can drive</strong>
+                            <p>To race in F1, a driver needs a super licence. They must be at least 18 years old and
+                                must have earned enough points in other racing series, which makes sure that only
+                                experienced drivers reach the top level.</p>
+                        </div>
+                        <div class="event"><span class="big">The start</span><strong>Five lights</strong>
+                            <p>Cars line up on the grid, and five red lights come on one by one. When they all go out,
+                                the race starts. A driver who moves before the lights go out has made a jump start and
+                                receives a penalty.</p>
+                        </div>
+                        <div class="event"><span class="big">Race length</span><strong>Distance and time</strong>
+                            <p>A Grand Prix is a set number of laps that add up to just over 305 km, or about 260 km at
+                                Monaco. The race cannot last longer than two hours of racing, or three hours if it has
+                                been stopped by a red flag.</p>
+                        </div>
+                        <div class="event"><span class="big">Tyre rule</span><strong>Two different tyres</strong>
+                            <p>In a dry race, each driver must use at least two different types of tyre, which means at
+                                least one pit stop. This rule does not apply if the race is wet, and teams only get a
+                                limited number of tyres each weekend.</p>
+                        </div>
+                        <div class="event"><span class="big">Track limits</span><strong>Stay inside the lines</strong>
+                            <p>The edges of the track are marked with white lines. If a driver goes outside them with
+                                all four wheels and gains an advantage, their lap time can be deleted in qualifying or
+                                they can be given a penalty in the race.</p>
+                        </div>
+                        <div class="event"><span class="big">Overtaking</span><strong>Fair fighting</strong>
+                            <p>Drivers can defend their position, but they can only move once to block, and they must
+                                leave room for the other car. A driver who causes a collision or forces another off the
+                                track can receive a penalty.</p>
+                        </div>
+                        <div class="event"><span class="big">Safety car</span><strong>Controlling the race</strong>
+                            <p>When there is an accident or debris on the track, a safety car leads the field around
+                                slowly and nobody can overtake. A virtual safety car makes all the drivers slow down to
+                                a set speed without bunching up.</p>
+                        </div>
+                        <div class="event"><span class="big">Red flag</span><strong>Stopping the race</strong>
+                            <p>If the track is blocked or conditions are too dangerous, the race director stops the
+                                session. Cars return to the pit lane and teams can change tyres and repair the cars
+                                before a restart.</p>
+                        </div>
+                        <div class="event"><span class="big">Flags</span><strong>Signals for drivers</strong>
+                            <p>Marshals show colour-coded flags around the track. Yellow means danger, blue means let a
+                                faster car by, black means a driver is disqualified, and the chequered flag ends the
+                                session. You can find all the flags on the Home page.</p>
+                        </div>
+                        <div class="event"><span class="big">Penalties</span><strong>The stewards decide</strong>
+                            <p>A group of stewards watches the action and can give penalties such as 5 or 10 seconds
+                                added to a race time, a drive-through, or a drop down the starting grid. They can also
+                                give a driver penalty points, and 12 points in 12 months means a ban from the next race.
+                            </p>
+                        </div>
+                        <div class="event"><span class="big">Pit lane</span><strong>Safe and slow</strong>
+                            <p>Cars must stay below a speed limit in the pit lane, which is 80 km/h at most tracks and
+                                lower at some. A team that releases a car in an unsafe way, for example into the path of
+                                another, can also be given a penalty.</p>
+                        </div>
+                        <div class="event"><span class="big">Engine parts</span><strong>Limited numbers</strong>
+                            <p>Each driver can only use a limited number of engine parts in a season. If a team needs
+                                more, the driver gets a penalty and drops places on the grid, which makes teams plan
+                                carefully to make parts last.</p>
+                        </div>
+                        <div class="event"><span class="big">Cost cap</span><strong>A limit on spending</strong>
+                            <p>Since 2021 teams have had a limit on how much they can spend on running their cars each
+                                year. This rule is meant to stop the biggest teams from outspending everyone else, and
+                                teams that break it can be fined or punished.</p>
+                        </div>
+                        <div class="event"><span class="big">Inspection</span><strong>Checked after the race</strong>
+                            <p>After sessions, the cars are checked to make sure they follow the technical rules,
+                                including weight and size. A car that fails can be disqualified, and the driver loses
+                                the result.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="wrap">Fan-made reference page. Not affiliated with Formula 1.</div>
+    </footer>
+
+    <script>
+        const all = (selector) => document.querySelectorAll(selector);
+
+        // ===== 1) PAGES: show one "page" at a time, based on the # in the address =====
+        const pages = all(".page");
+        const navLinks = all("nav a");
+        const menu = document.getElementById("menu");
+        const menuBtn = document.getElementById("menuBtn");
+        let current = null;
+
+        function showPage(firstLoad) {
+            const id = location.hash.slice(1) || "home";
+            const page = document.getElementById("page-" + id);
+            if (!page) return;                              // not a page (like the skip link): do nothing
+
+            pages.forEach((p) => { p.hidden = p !== page; });
+            navLinks.forEach((a) => {
+                if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+                else a.removeAttribute("aria-current");
+            });
+            document.title = page.dataset.title;
+            menu.classList.remove("show");
+            menuBtn.setAttribute("aria-expanded", "false");
+
+            if (!firstLoad && page !== current) {
+                window.scrollTo(0, 0);
+                page.querySelector("h1").focus();             // tells screen readers the page changed
+            }
+            current = page;
+        }
+        window.addEventListener("hashchange", () => showPage(false));
+        showPage(true);
+
+        // ===== 2) Phone menu =====
+        menuBtn.addEventListener("click", () => {
+            const open = menu.classList.toggle("show");
+            menuBtn.setAttribute("aria-expanded", open);
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && menu.classList.contains("show")) {
+                menu.classList.remove("show");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.focus();
+            }
+        });
+
+        // ===== 3) Legends filter =====
+        const filters = all(".filter");
+        filters.forEach((button) => {
+            button.onclick = () => {
+                filters.forEach((b) => b.classList.toggle("active", b === button));
+                all(".card").forEach((card) => {
+                    const show = button.dataset.era === "all" || card.dataset.era === button.dataset.era;
+                    card.classList.toggle("hide", !show);
+                });
+            };
+        });
+
+        // ===== 4) Tyres: click (or Enter / Space) to open one =====
+        const tyres = all(".tyre");
+        tyres.forEach((tyre) => {
+            tyre.setAttribute("tabindex", "0");
+            const toggle = () => {
+                const wasOpen = tyre.classList.contains("open");
+                tyres.forEach((t) => t.classList.remove("open"));
+                if (!wasOpen) tyre.classList.add("open");
+            };
+            tyre.onclick = toggle;
+            tyre.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+        });
+
+        // ===== 5) Stats count up (skipped if the person asked for less motion) =====
+        const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        all("[data-count]").forEach((el) => {
+            if (calm) { el.textContent = el.dataset.count; return; }
+            let step = 0;
+            const timer = setInterval(() => {
+                step++;
+                el.textContent = Math.round((el.dataset.count * step) / 40);
+                if (step === 40) clearInterval(timer);
+            }, 30);
+        });
+
+    </script>
+</body>
+
+</html>
